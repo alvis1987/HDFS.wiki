@@ -33,3 +33,16 @@
  SnapshotManager：Hadoop 2.1.0引入的Snapshot新特性，用于数据备份、回滚，以防止因用户误操作导致集群出现数据问题；
  DelegationTokenSecretManager：管理HDFS的安全访问；
  另外还有临时数据信息、统计信息metrics等等。
+
+NameNode常驻内存主要被Namespace和BlockManager使用，二者使用占比分别接近50%。其它部分内存开销较小且相对固定，与Namespace和BlockManager相比基本可以忽略。
+
+
+
+#内存分析
+
+###namespace
+
+与单机文件系统相似，hdfs对文件系统的目录结构也是按照树状结构维护，namespace保存了目录树及每个目录/文件节点的属性。除在内存常驻外，这部分数据会定期的flush到持久化设备中，生成一个新的fsimage文件，方便namenode发生重启时，从fsimage及时的恢复整个namespace。
+
+![alt text](http://tech.meituan.com/img/hdfs/namespace.png "内存结构")
+
