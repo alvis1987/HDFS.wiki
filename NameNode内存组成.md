@@ -1,5 +1,10 @@
 #概述
 
 架构设计，元数据大致分为两个层次
-- NameSpace管理层。负责管理文件系统的树状结构以及文件与数据块的映射关系。
-- 块管理层。负责管理文件系统中文件的物理块与实际存储位置的映射关系BlocksMap。
+- NameSpace管理层。负责管理文件系统的树状结构以及文件与数据块的映射关系。NameSpace管理的元数据除内存常驻外，也会周期flush到持久化设置上的FsImage文件上。
+- 块管理层。负责管理文件系统中文件的物理块与实际存储位置的映射关系BlocksMap。BlockMaps元数据只在内存中存在。
+
+当namenode发生重启时，首先从持久化设备中读取FsImage构建Namespace，之后根据datanodede汇报信息重新构造BlocksMap。这两部分数据结构占据namenode大部分的JVM Heap空间。
+
+，
+
