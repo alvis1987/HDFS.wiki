@@ -28,8 +28,8 @@
 - BlockManager：维护整个文件系统中与数据块相关的信息及数据块的状态变化；
 - NetworkTopology：维护机架拓扑及DataNode信息，机架感知的基础；
 - 其它：
- --LeaseManager：读写的互斥同步就是靠Lease实现，支持HDFS的Write-Once-Read-Many的核心数据结构；
- --CacheManager：Hadoop 2.3.0引入的集中式缓存新特性，支持集中式缓存的管理，实现memory-locality提升读性能；
- --SnapshotManager：Hadoop 2.1.0引入的Snapshot新特性，用于数据备份、回滚，以防止因用户误操作导致集群出现数据问题；
- --DelegationTokenSecretManager：管理HDFS的安全访问；
- --另外还有临时数据信息、统计信息metrics等等。
+ LeaseManager：读写的互斥同步就是靠Lease实现，支持HDFS的Write-Once-Read-Many的核心数据结构；
+ CacheManager：Hadoop 2.3.0引入的集中式缓存新特性，支持集中式缓存的管理，实现memory-locality提升读性能；
+ SnapshotManager：Hadoop 2.1.0引入的Snapshot新特性，用于数据备份、回滚，以防止因用户误操作导致集群出现数据问题；
+ DelegationTokenSecretManager：管理HDFS的安全访问；
+ 另外还有临时数据信息、统计信息metrics等等。
